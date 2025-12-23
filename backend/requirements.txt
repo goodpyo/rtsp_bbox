@@ -1,0 +1,5 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+ultralytics==8.3.240
+numpy
+opencv-python-headless

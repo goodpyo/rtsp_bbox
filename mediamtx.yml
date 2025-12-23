@@ -1,0 +1,11 @@
+# MediaMTX configuration
+rtspAddress: :8554
+
+# Enable HLS output over HTTP
+hls: yes
+hlsAddress: :8888
+
+# Accept any published path
+paths:
+  all:
+    source: publisher

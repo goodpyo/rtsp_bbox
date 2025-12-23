@@ -1,0 +1,27 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    ports:
+      - "8554:8554"   # RTSP
+      - "8888:8888"   # HLS (HTTP)
+    command: ["/mediamtx", "/mediamtx.yml"]
+
+  backend:
+    build: ./backend
+    environment:
+      MTX_RTSP_PUB: "rtsp://mediamtx:8554"
+      MTX_HLS_BASE: "http://localhost:8888"
+      RTSP_TRANSPORT: tcp
+      MAX_WIDTH: "960"
+      DISPLAY_FPS: "15"
+      DETECT_FPS: "5"
+      CONF_THRES: "0.3"
+      HOLD_SEC: "0.7"
+      MODEL_NAME: "yolov8n.pt"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mediamtx
+    restart: unless-stopped
